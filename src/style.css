@@ -129,3 +129,42 @@ footer{display:block;padding:35px 5.5% 24px;overflow:hidden}
  .footer-bottom{align-items:flex-start;flex-direction:column}
  .footer-title{font-size:13vw}
 }
+
+/* Keep the complete navigation in the header throughout the page. */
+.header{position:sticky;top:0;z-index:50;border-bottom:1px solid #20352924}
+.nav-wrap{display:flex;justify-content:space-between}
+.nav-wrap>.brand{font-size:34px}
+.nav-wrap>.nav{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px)}
+.nav-wrap .nav-cta{display:inline-flex;align-items:center}
+html{scroll-padding-top:90px}
+@media(max-width:900px){
+ .nav-wrap>.brand{font-size:28px}
+ .nav-wrap>.nav{gap:18px}
+}
+@media(max-width:640px){
+ .nav-wrap>.brand{font-size:27px}
+ .nav-wrap>.nav{display:none;gap:0;align-items:stretch}
+ .nav-wrap>.nav.open{display:flex}
+ .nav-wrap .nav-cta{align-self:flex-start;margin-top:8px}
+}
+
+/* Two persistent header rows keep navigation within reach while browsing. */
+.header{position:sticky;top:0;background:#17271e;color:#f4efe5;border:0;box-shadow:0 3px 12px #1c241c26}
+.header .nav-wrap{height:64px;display:flex;justify-content:space-between;align-items:center;padding:0 5.5%}
+.header .brand{color:#f4efe5;font-size:32px}
+.header .nav-cta{border:1px solid #d3c2a371;color:#f4efe5;border-radius:3px;padding:9px 14px;margin:0}
+.header .nav-cta:hover{background:#f4efe5;color:#203529}
+.header>.nav{display:flex;position:static;justify-content:center;align-items:stretch;gap:clamp(22px,4vw,62px);height:46px;padding:0 5%;background:#29392d;border:0;border-top:1px solid #f4efe51c}
+.header>.nav a{position:relative;display:flex;align-items:center;padding:0 2px;color:#e0d9c9;font-size:14px}
+.header>.nav a:hover,.header>.nav a[aria-current]{color:#f4efe5}
+.header>.nav a[aria-current]::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:#d6bb92}
+html{scroll-padding-top:125px}
+@media(max-width:640px){
+ .header .nav-wrap{height:56px;padding:0 5%}
+ .header .brand{font-size:25px;gap:7px}
+ .header .brand .mark{width:33px;height:33px}
+ .header .nav-cta{font-size:12px;padding:7px 9px;gap:6px!important}
+ .header .nav-cta svg{width:15px;height:15px}
+ .header>.nav{height:43px;gap:clamp(16px,6vw,30px)}
+ .header>.nav a{font-size:13px}
+}

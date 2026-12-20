@@ -15,7 +15,7 @@ export function useCoffeeMotion(root) {
         lerp: 0.075,
         smoothWheel: true,
         syncTouch: false,
-        anchors: { offset: -18 },
+        anchors: { offset: -125 },
       })
       const tick = (seconds) => lenis.raf(seconds * 1000)
       lenis.on('scroll', ScrollTrigger.update)

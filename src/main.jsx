@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useCoffeeMotion } from './useCoffeeMotion'
@@ -37,23 +37,43 @@ function Brand() {
 function App() {
   const [roast, setRoast] = useState(0)
   const [method, setMethod] = useState(0)
-  const [menu, setMenu] = useState(false)
+  const [activeSection, setActiveSection] = useState('top')
   const reduced = useReducedMotion()
   const root = useRef(null)
   useCoffeeMotion(root)
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      let current = 'top'
+      for (const [, id] of links) {
+        if (document.getElementById(id)?.getBoundingClientRect().top <= 140) current = id
+      }
+      setActiveSection(current)
+    }
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
   const reveal = { 'data-reveal': '' }
   const selected = roasts[roast]
   return <div id="top" ref={root}>
     <header className="header">
       <div className="nav-wrap">
-        <nav className={menu ? 'nav open' : 'nav'} aria-label="Main navigation">
-          {links.slice(0,2).map(([label, id]) => <a key={id} href={'#'+id} onClick={() => setMenu(false)}>{label}</a>)}
-          <a className="mobile-link" href="#brewing" onClick={() => setMenu(false)}>Brewing</a>
-        </nav>
         <Brand/>
-        <div className="nav-right"><a href="#brewing">Brewing</a><a className="nav-cta" href="#collection">Roast guide <Arrow diagonal/></a></div>
-        <button className="menu-toggle" aria-expanded={menu} aria-label={menu ? 'Close navigation' : 'Open navigation'} onClick={() => setMenu(!menu)}>{menu ? 'Close' : 'Menu'}</button>
+        <a className="nav-cta" href="#collection">Roast guide <Arrow diagonal/></a>
       </div>
+      <nav className="nav" aria-label="Main navigation">
+        {[['Home', 'top'], ...links].map(([label, id]) =>
+          <a key={id} href={'#'+id} aria-current={activeSection === id ? 'location' : undefined}>{label}</a>
+        )}
+      </nav>
     </header>
     <main>
       <section className="hero" aria-labelledby="hero-title">
