@@ -3,3 +3,5 @@ dist/
 .playwright-cli/
 preview-*.png
 output-*.png
+
+.env.local
