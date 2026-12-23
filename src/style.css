@@ -169,6 +169,11 @@ html{scroll-padding-top:125px}
  .header>.nav a{font-size:13px}
 }
 .header-actions{display:flex;align-items:center;gap:12px}
+.signed-in-email{font-size:13px;color:#e0d9c9;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:640px){
+ .header-actions{flex-direction:column-reverse;gap:2px}
+ .signed-in-email{font-size:10px;max-width:140px}
+}
 .signin-trigger,.signin-submit{background:#f4efe5;color:#203529;border:1px solid #f4efe5;padding:9px 15px;font-size:14px;font-weight:600;border-radius:3px}
 .signin-trigger:hover,.signin-submit:hover{background:#d6bb92;border-color:#d6bb92}
 .signin-dialog{border:1px solid #b8a98e;background:var(--cream);color:var(--ink);padding:0;width:min(420px,calc(100% - 32px));max-height:calc(100% - 32px);margin:auto;box-shadow:0 20px 70px #101b1360}

@@ -1,4 +1,3 @@
-import AuthGate from './AuthGate.jsx'
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
@@ -35,7 +34,7 @@ function Mark() {
 function Brand() {
   return <a href="#top" className="brand" aria-label="Ember and Oak home"><Mark/><span>EMBER <i>&amp;</i> OAK</span></a>
 }
-function App({ onSignOut, busy }) {
+function App() {
   const [roast, setRoast] = useState(0)
   const [method, setMethod] = useState(0)
   const [activeSection, setActiveSection] = useState('top')
@@ -70,7 +69,6 @@ function App({ onSignOut, busy }) {
         <Brand/>
         <div className="header-actions">
           <a className="nav-cta" href="#collection">Roast guide <Arrow diagonal/></a>
-          <button className="signin-trigger" onClick={onSignOut} disabled={busy}>Sign out</button>
         </div>
       </div>
       <nav className="nav" aria-label="Main navigation">
@@ -133,5 +131,5 @@ function App({ onSignOut, busy }) {
     <footer><div className="footer-title" aria-hidden="true">EMBER <i>&amp;</i> OAK</div><div className="footer-bottom"><span>© {new Date().getFullYear()} Ember &amp; Oak</span><nav aria-label="Footer navigation">{links.map(([label,id]) => <a key={id} href={'#'+id}>{label}</a>)}</nav><a href="#top">Back to top ↑</a></div></footer>
   </div>
 }
-createRoot(document.getElementById('root')).render(<AuthGate brand="EMBER & OAK">{({ onSignOut, busy }) => <App onSignOut={onSignOut} busy={busy}/>}</AuthGate>)
+createRoot(document.getElementById('root')).render(<App />)
 
